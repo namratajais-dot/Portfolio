@@ -4,7 +4,7 @@
 
 // type Props = { src?: string; dot?: string };
 
-// export default function HalftonePortrait({ src = "/images/portrait.png", dot = "#f8f0e3" }: Props) {
+// export default function HalftonePortrait({ src = "/portrait.png", dot = "#f8f0e3" }: Props) {
 //   const ref = useRef<HTMLCanvasElement>(null);
 
 //   useEffect(() => {

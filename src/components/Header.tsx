@@ -39,7 +39,7 @@ export default function Header() {
         </div>
         <div className="text-[9px] leading-tight md:text-[11px]">
           <div className="font-bold">Namrata</div>
-          <div className="opacity-60">designer</div>
+          <div className="opacity-60">Developer</div>
         </div>
       </div>
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-export default function PixelPortrait({ src = "/images/portrait.png" }: { src?: string }) {
+export default function PixelPortrait({ src = "/portrait.jfif" }: { src?: string }) {
   const card = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
