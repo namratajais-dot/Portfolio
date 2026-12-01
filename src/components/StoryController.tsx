@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { CRT, LCD, fitZoom } from "@/lib/camera";
+import { CRT, LCD, fitZoom, worldSize } from "@/lib/camera";
 
 gsap.registerPlugin(ScrollTrigger);
 
