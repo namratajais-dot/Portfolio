@@ -42,6 +42,23 @@ export default function StoryController() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // NEW: clicking a link like #about in the header scrolls smoothly to that section
+    const onAnchorClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const href = a?.getAttribute("href");
+      if (!a || !href || href.length < 2) return;
+      let target: HTMLElement | null = null;
+      try {
+        target = document.querySelector<HTMLElement>(href);
+      } catch {
+        return;
+      }
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { duration: 2 });
+    };
+    document.addEventListener("click", onAnchorClick);
+
     const ctx = gsap.context(() => {
       const fadeIn = { autoAlpha: 1, y: 0, duration: 1 };
       const hidden = { autoAlpha: 0, y: 30 };
@@ -137,15 +154,19 @@ export default function StoryController() {
       sync();
     });
     return () => {
+      document.removeEventListener("click", onAnchorClick); // NEW
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
 
+  // CHANGED: skip now jumps to the end of the story (the hero), not the very bottom of the page
   const skip = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    lenisRef.current?.scrollTo(max, { duration: 2.5 });
+    const spacer = document.querySelector<HTMLElement>("[data-spacer]");
+    if (!spacer) return;
+    const end = spacer.offsetTop + spacer.offsetHeight - window.innerHeight;
+    lenisRef.current?.scrollTo(end, { duration: 2.5 });
   };
 
   return (

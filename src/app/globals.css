@@ -63,3 +63,42 @@ html.lenis body {
   .hero-type { animation: none !important; width: var(--type-w); border-color: transparent; }
   .hero-orbit-dot { display: none; }
 }
+
+/* ---- paste at the bottom of src/app/globals.css ---- */
+.ls-ride { height: 360vh; position: relative; color: #f7efe3; }
+.ls-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #3f0b18; }
+.ls-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+.ls-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(63,11,24,.80) 0%, rgba(63,11,24,.50) 45%, rgba(63,11,24,.28) 100%),
+    repeating-linear-gradient(90deg, transparent 0 calc(12.5vw - 1px), rgba(247,239,227,.07) calc(12.5vw - 1px) 12.5vw);
+}
+.ls-ui { position: absolute; inset: 0; pointer-events: none; }
+
+.ls-text {
+  position: absolute; left: 5vw; top: 8vh; margin: 0;
+  font-family: var(--font-display), Anton, Impact, "Arial Narrow Bold", sans-serif; font-weight: 400;
+  font-size: clamp(84px, 19vw, 330px); line-height: .86; text-transform: uppercase; white-space: nowrap;
+}
+.ls-text span { display: block; will-change: transform; }
+.ls-accent { color: #e3a7a2; }
+
+.ls-road { position: absolute; left: 0; right: 0; bottom: 12vh; height: 2px; background: rgba(247,239,227,.85); }
+.ls-auto { position: absolute; left: 0; bottom: calc(12vh - 6px); width: clamp(170px, 24vw, 380px); will-change: transform; }
+.ls-auto svg { display: block; width: 100%; overflow: visible; transform: scaleX(-1); } /* faces left */
+
+.ls-scroll {
+  position: absolute; left: 50%; bottom: 3.2vh; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 18px; font-size: 11px; letter-spacing: .3em; transition: opacity .25s;
+}
+.ls-scroll::before, .ls-scroll::after { content: ""; width: clamp(30px, 8vw, 120px); height: 1px; background: rgba(247,239,227,.35); }
+.ls-pill { width: 26px; height: 42px; border: 1px solid #f7efe3; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.ls-pill svg { width: 12px; height: 12px; animation: ls-nudge 1.5s ease-in-out infinite; }
+.ls-txt { display: none; }
+@media (min-width: 700px) { .ls-txt { display: inline; } }
+@keyframes ls-nudge { 0%, 100% { transform: translateY(-3px); opacity: .5; } 50% { transform: translateY(4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ls-pill svg { animation: none; } }
+
+.ls-cap { position: absolute; right: 4vw; bottom: 3.6vh; font-size: 11px; letter-spacing: .14em; color: #e3a7a2; text-align: right; }
+@media (max-width: 700px) { .ls-cap { display: none; } }

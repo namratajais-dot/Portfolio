@@ -8,6 +8,7 @@ import CableScene from "@/components/CableScene";
 import StoryScene from "@/components/StoryScene";
 import StoryController from "@/components/StoryController";
 import Hero from "@/components/Hero";
+import LucknowScene from "@/components/LucknowScene"; // NEW
 
 export default function Home() {
   const screenRef = useRef<HTMLDivElement>(null);
@@ -46,6 +47,7 @@ export default function Home() {
         <>
           <StoryController />
           <Hero />
+          <LucknowScene /> {/* NEW: comes right after the hero */}
         </>
       )}
     </>
