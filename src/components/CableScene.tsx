@@ -17,7 +17,6 @@ export default function CableScene({ onConnect }: { onConnect: () => void }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const pos = useRef({ ...REST }); // GSAP tweens this object
   const dragging = useRef(false);
-  console.log("CABLE DRAG STARTED");
 
   const [plug, setPlug] = useState({ ...REST });
   const [near, setNear] = useState(false);
@@ -28,7 +27,6 @@ export default function CableScene({ onConnect }: { onConnect: () => void }) {
   const toSvgPoint = (e: React.PointerEvent) => {
     const svg = svgRef.current!;
     const pt = svg.createSVGPoint();
-    console.log("CABLE DRAG STARTED");
     pt.x = e.clientX;
     pt.y = e.clientY;
     const p = pt.matrixTransform(svg.getScreenCTM()!.inverse());
@@ -37,6 +35,7 @@ export default function CableScene({ onConnect }: { onConnect: () => void }) {
 
   const onDown = (e: React.PointerEvent) => {
     if (connected) return;
+    e.preventDefault(); // CHANGED: stops the phone from starting a scroll / text selection
     e.currentTarget.setPointerCapture(e.pointerId);
     gsap.killTweensOf(pos.current);
     dragging.current = true;
@@ -91,7 +90,10 @@ export default function CableScene({ onConnect }: { onConnect: () => void }) {
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="xMidYMid meet"
-      className="h-full w-full select-none"
+      // CHANGED: touch-none must be on the whole <svg> (phones ignore it on shapes inside)
+      className="h-full w-full touch-none select-none"
+      style={{ touchAction: "none", WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+      onContextMenu={(e) => e.preventDefault()}
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
@@ -135,7 +137,8 @@ export default function CableScene({ onConnect }: { onConnect: () => void }) {
         onPointerDown={onDown}
         style={{ cursor: connected ? "default" : dragging.current ? "grabbing" : "grab", touchAction: "none" }}
       >
-        <rect x="-20" y="-20" width="84" height="70" fill="transparent" /> {/* bigger hit area */}
+        {/* CHANGED: bigger invisible hit area, so a fingertip can grab it easily */}
+        <rect x="-45" y="-45" width="134" height="120" fill="transparent" />
         <rect width="40" height="30" fill="#e9e4cf" />
         <rect x="6" y="7" width="22" height="16" fill="#5fa8d3" />
         <rect x="40" y="8" width="10" height="14" fill="#e9e4cf" />

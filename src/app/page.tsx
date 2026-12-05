@@ -47,7 +47,9 @@ export default function Home() {
         <>
           <StoryController />
           <Hero />
-          <LucknowScene /> {/* NEW: comes right after the hero */}
+          {/* NEW: one extra screen of scrolling so the hero stays on screen for a while */}
+          <div aria-hidden="true" className="h-[100dvh]" />
+          <LucknowScene /> {/* comes after the hero */}
         </>
       )}
     </>
